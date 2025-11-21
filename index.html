@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie Interactive Accessible</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 1.5em;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .gallery img {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border: 3px solid transparent;
+            transition: border 0.3s ease;
+            cursor: pointer;
+        }
+
+        .highlight {
+            border: 3px solid #007acc;
+        }
+    </style>
+
+    <script>
+        // Fonction appelée au chargement de la page
+        function initGallery() {
+            console.log("Événement onload déclenché : initialisation de la galerie.");
+            
+            let images = document.querySelectorAll(".gallery img");
+
+            // Boucle for pour attribuer un tabindex
+            for (let i = 0; i < images.length; i++) {
+                images[i].setAttribute("tabindex", "0");
+            }
+        }
+
+        // Ajoute la classe highlight au focus ou survol
+        function highlightImg(event) {
+            event.target.classList.add("highlight");
+        }
+
+        // Retire la classe highlight en quittant le focus ou le survol
+        function removeHighlight(event) {
+            event.target.classList.remove("highlight");
+        }
+
+        window.onload = initGallery;
+    </script>
+</head>
+
+<body>
+
+    <h1>Galerie de Photos Interactive</h1>
+    <h2>Survolez ou utilisez la touche TAB pour naviguer</h2>
+
+    <div class="gallery">
+        <img src="Image1.jpg" alt="Montagne enneigée au lever du soleil"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+        
+        <img src="Image2.jpg" alt="Forêt traversée par une lumière dorée"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+        
+        <img src="Image3.jpg" alt="Plage tropicale avec palmiers et eau turquoise"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+        
+        <img src="image4.jpg" alt="Ville moderne éclairée la nuit"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+        
+        <img src="image5.jpg" alt="Champ de lavande en Provence"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+        
+        <img src="image6.jpg" alt="Chute d’eau dans une forêt verte"
+             onmouseover="highlightImg(event)" onmouseleave="removeHighlight(event)"
+             onfocus="highlightImg(event)" onblur="removeHighlight(event)">
+    </div>
+
+</body>
+</html>
